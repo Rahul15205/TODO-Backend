@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Todos</h1>
+    <div>
+        <% if (locals.title || locals.description || locals.completed) { %>
+            <h2><%= title %></h2>
+            <h2><%= description %></h2>
+            <h2><%= completed %></h2>
+        <% } %>
+        <div>
+            <form method="post" action="/todo">
+                <label>title</label>
+                <input type="text" placeholder="todo-title" name="title">
+                <label>description</label>
+                <input type="text" required placeholder="todo-description" name="description">
+                <label>completed</label>
+                <input type="checkbox" name="completed">
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+        <div>
+        <% if (locals.todos) { %>
+        <table>
+          <thead>
+            <th>Sr. No.</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>completed</th>
+          </thead>
+          <tbody>
+            <% todos.forEach((todo, index) => { %>
+            <tr>
+              <td><%= index + 1 %></tsd>
+              <td><%= todo.title %></td>
+              <td><%= todo.description %></td>
+              <td><%= todo.completed %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+        <% } %>
+      </div>
+    </div>
+</body>
+</html>
